@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampfall Reef — Lighthouse Keeper Tactics</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #071521; color: #eaf4f2; font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; }
+  #wrap { width: 1280px; max-width: 100vw; margin: 0 auto; padding: 10px 14px; }
+  header { display: flex; align-items: baseline; gap: 18px; padding: 2px 4px 8px; }
+  h1 { font-size: 30px; letter-spacing: 2px; color: #ffd98a; text-shadow: 0 0 18px #b97d1e88; }
+  #missionLine { font-size: 16px; color: #bfe3dd; font-style: italic; }
+  #stage { display: flex; gap: 12px; align-items: flex-start; }
+  canvas { flex: none; background: #0a2a3d; border: 3px solid #c9a45c; border-radius: 10px; box-shadow: 0 10px 40px #000a; cursor: pointer; }
+  #panel { width: 300px; display: flex; flex-direction: column; gap: 9px; }
+  .card { background: linear-gradient(160deg, #102f42, #0b2233); border: 1px solid #c9a45c77; border-radius: 10px; padding: 10px 12px; }
+  .card h2 { font-size: 13px; letter-spacing: 2px; color: #ffd98a; text-transform: uppercase; margin-bottom: 6px; }
+  #turnOrder { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 12.5px; padding: 3px 8px; border-radius: 20px; background: #173d55; border: 1px solid #ffffff33; }
+  .chip.foe { background: #4a2030; } .chip.done { opacity: .38; } .chip.now { outline: 2px solid #ffd98a; }
+  #unitCard { font-size: 15px; line-height: 1.45; min-height: 96px; }
+  #unitCard b { color: #ffd98a; font-size: 18px; }
+  #preview { font-size: 14.5px; color: #ffe9b8; min-height: 42px; line-height: 1.4; }
+  #log { font-size: 13.5px; line-height: 1.5; color: #cfe8e2; height: 118px; overflow: hidden; }
+  button { font-family: inherit; font-size: 16px; font-weight: bold; letter-spacing: 1px; padding: 11px; border-radius: 9px;
+           border: 1px solid #ffd98a; background: linear-gradient(#8a5a17, #6b430e); color: #fff3d6; cursor: pointer; }
+  button:hover { filter: brightness(1.2); } button:disabled { opacity: .45; cursor: default; }
+  #abilityBtn { background: linear-gradient(#17556b, #0f3d4e); }
+  footer { font-size: 13.5px; color: #9fc4bd; padding: 8px 4px 0; }
+  kbd { background: #173d55; border: 1px solid #ffffff44; border-radius: 4px; padding: 0 5px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><h1>⚓ LAMPFALL REEF</h1><span id="missionLine">Lighthouse keeper tactics</span></header>
+  <div id="stage">
+    <canvas id="board" width="920" height="600"></canvas>
+    <div id="panel">
+      <div class="card"><h2>Turn order · Round <span id="roundNo">1</span></h2><div id="turnOrder"></div></div>
+      <div class="card"><h2>Selected keeper</h2><div id="unitCard">Click a keeper on the reef.</div></div>
+      <div class="card"><h2>Shot preview</h2><div id="preview">Hover a foe in range to preview damage and hit chance.</div></div>
+      <button id="abilityBtn">✦ Use special ability (Q)</button>
+      <button id="endBtn">End turn — storm moves ⛈ (Space)</button>
+      <div class="card"><h2>Keeper's log</h2><div id="log"></div></div>
+    </div>
+  </div>
+  <footer>Click keeper → click a lit tile to move → click a foe in range to strike. <kbd>Tab</kbd> next keeper · <kbd>Q</kbd> special · <kbd>Space</kbd> end turn · <kbd>R</kbd> restart mission. Golden tiles are lamp-light (+15% to hit); wreckage gives cover (−25% to be hit); deep water costs 2 to cross.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
